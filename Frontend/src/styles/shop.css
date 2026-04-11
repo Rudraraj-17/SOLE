@@ -1,0 +1,257 @@
+/* ---------- PAGE BACKGROUND ---------- */
+body {
+  background: #000;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- SHOP WRAPPER ---------- */
+.shop-wrapper {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+  padding: 40px 30px;
+  box-sizing: border-box;
+  background: #000;
+}
+
+/* NEW LAYOUT */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 15% 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* FILTER SIDEBAR */
+.shop-filters {
+  width: 100%;
+  border-right: 1px solid #111;
+  padding-right: 25px;
+}
+
+.shop-filters h3 {
+  color: #fff;
+  font-size: 24px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.filter-group {
+  margin-bottom: 26px;
+}
+
+.filter-title {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.filter-group label {
+  display: block;
+  color: #ccc;
+  font-size: 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.filter-group label:hover {
+  color: #fff;
+}
+
+/* ---------- PRODUCT GRID ---------- */
+.product-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* ---------- PRODUCT CARD ---------- */
+.product-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #222;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: transform .35s ease, box-shadow .35s ease, border .35s ease, opacity .35s ease;
+  animation: productFadeIn .35s ease forwards;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border: 1px solid #2a2a2a;
+  box-shadow: none;
+}
+
+/* ---------- PRODUCT IMAGE ---------- */
+.product-image{
+  width:100%;
+  height:180px;
+  background:#ffffff !important; /* cleaner look */
+  border-radius:18px 18px 0 0; /* only top rounded */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.real-img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform:scale(1.1);
+  display:block;
+}
+
+/* ---------- PRODUCT DATA ---------- */
+.product-data{
+  background:#000;
+  color:#fff;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.product-data h3{
+  font-size:16px;
+  font-weight:700;
+  margin:0;
+}
+
+.product-data .brand-text{
+  font-size:13px;
+  color:#aaa;
+}
+
+.product-data .price{
+  font-size:17px;
+  font-weight:600;
+  margin-top:4px;
+}
+
+.product-data .in-stock{
+  color:#7dffb3;
+  font-size:12px;
+}
+
+.product-data .out-stock{
+  color:#ff6b6b;
+  font-size:12px;
+}
+
+.product-data button{
+  margin-top:10px;
+  width:100%;
+  padding:11px;
+  border:none;
+  border-radius:999px;
+  background:#fff;
+  color:#000;
+  cursor:pointer;
+  font-weight:500;
+  box-shadow: 0 4px 12px rgba(255,255,255,0.2);
+  transition:0.25s;
+}
+
+.product-data button:hover{
+  transform:scale(1.06);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .shop-wrapper {
+    padding: 20px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-image {
+    height: 220px;
+  }
+
+  .card-header h3 {
+    font-size: 18px;
+  }
+}
+
+/* ---------- CARD BODY FIX ---------- */
+.card-body {
+  padding: 0 12px 6px;
+  color: #fff;
+}
+
+.card-body .price {
+  font-size: 18px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.in-stock {
+  color: #7dffb3;
+  font-size: 13px;
+}
+
+.out-stock {
+  color: #ff6b6b;
+  font-size: 13px;
+}
+
+/* ---------- FILTER ANIMATION ---------- */
+@keyframes productFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ---------- FILTER EXIT ANIMATION ---------- */
+.product-card.fade-out {
+  animation: productFadeOut .28s ease forwards;
+}
+
+@keyframes productFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9) translateY(-8px);
+  }
+}
+
+.product-card::before,
+.product-card::after{
+  display:none !important;
+  content:none !important;
+}

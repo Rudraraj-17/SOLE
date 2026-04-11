@@ -1,0 +1,45 @@
+
+
+.users-page {
+  padding: 25px;
+  background: #121212;
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+.users-page h2 {
+  margin-bottom: 20px;
+  font-size: 26px;
+}
+
+.users-page table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1e1e1e;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.users-page th,
+.users-page td {
+  padding: 14px;
+  text-align: center;
+}
+
+.users-page th {
+  background: #2c2c2c;
+  font-weight: 600;
+}
+
+.users-page tr:nth-child(even) {
+  background: #181818;
+}
+
+.users-page tr:hover {
+  background: #2a2a2a;
+  transition: 0.2s;
+}
+
+.users-page td {
+  color: #cccccc;
+}

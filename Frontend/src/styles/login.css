@@ -1,0 +1,35 @@
+.login-form{
+  width:420px;
+  margin:auto;
+  margin-top:120px;
+  padding:40px;
+  background:#0c0c0c;
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.login-form input{
+  padding:14px;
+  background:#111;
+  border:none;
+  color:#fff;
+  border-radius:12px;
+}
+
+.auth-btn{
+  padding:14px;
+  background:#fff;
+  color:#000;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.admin-btn{
+  background:#000;
+  color:#fff;
+  border:1px solid #fff;
+}

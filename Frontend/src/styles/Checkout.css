@@ -1,0 +1,166 @@
+/* ================= BASE ================= */
+body {
+  margin: 0;
+  background: radial-gradient(
+    circle at top,
+    #0b0b0b 0%,
+    #000 55%
+  );
+  color: #fff;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+/* ---------- LOGO ---------- */
+.logo {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  letter-spacing: 10px;
+  z-index: 20;
+}
+
+/* ================= CHECKOUT LAYOUT ================= */
+.checkout-wrapper {
+  max-width: 1100px;
+  margin: 140px auto 200px;
+  padding: 0 40px;
+}
+
+.checkout-title {
+  font-size: 32px;
+  letter-spacing: 3px;
+  margin-bottom: 48px;
+}
+
+/* Two column layout */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 64px;
+}
+
+/* ================= LEFT : FORM ================= */
+.checkout-form {
+  padding: 36px;
+  border-radius: 28px;
+  backdrop-filter: blur(18px);
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.06),
+    rgba(255,255,255,0.02)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 30px 80px rgba(0,0,0,0.7);
+}
+
+.checkout-form h3 {
+  letter-spacing: 2px;
+  font-weight: 400;
+  margin-bottom: 32px;
+}
+
+/* Inputs */
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  border: none;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  letter-spacing: 1.2px;
+  font-size: 13px;
+  outline: none;
+  backdrop-filter: blur(10px);
+}
+
+.checkout-form textarea {
+  resize: none;
+  min-height: 90px;
+}
+
+.checkout-form input::placeholder,
+.checkout-form textarea::placeholder {
+  color: rgba(255,255,255,0.45);
+}
+
+/* ================= RIGHT : SUMMARY ================= */
+.checkout-summary {
+  position: sticky;
+  top: 120px;
+  padding: 36px;
+  border-radius: 28px;
+  backdrop-filter: blur(18px);
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.06),
+    rgba(255,255,255,0.02)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 30px 80px rgba(0,0,0,0.7);
+}
+
+.checkout-summary h3 {
+  letter-spacing: 2px;
+  font-weight: 400;
+  margin-bottom: 32px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+}
+
+.summary-total {
+  margin-top: 32px;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+}
+
+/* ================= PLACE ORDER BUTTON ================= */
+.place-order {
+  width: 100%;
+  margin-top: 32px;
+  padding: 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  letter-spacing: 2.5px;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.place-order:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 60px rgba(255,255,255,0.25);
+}
+
+/* ================= MICRO UX ================= */
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+  background: rgba(255,255,255,0.1);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-summary {
+    position: relative;
+    top: 0;
+  }
+}

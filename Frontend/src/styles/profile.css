@@ -1,0 +1,216 @@
+/* ===== PAGE ===== */
+
+.profile{
+  min-height:100vh;
+  padding:80px 10vw 140px;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255,255,255,0.05), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(255,255,255,0.04), transparent 45%),
+    linear-gradient(180deg,#050505,#020202);
+  color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+
+/* ===== HERO ===== */
+
+.profile-hero{
+  display:flex;
+  align-items:center;
+  gap:80px;
+  margin-bottom:90px;
+}
+
+.profile-img-wrap{
+  width:220px;
+  height:220px;
+  border-radius:28px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#111,#050505);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.8),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+.profile-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.profile-hero-right{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.hello{
+  font-size:22px;
+  opacity:0.6;
+  font-weight:400;
+}
+
+.username{
+  font-size:72px;
+  font-weight:700;
+  letter-spacing:4px;
+  background:linear-gradient(90deg,#ffffff,#9f9f9f);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 40px rgba(255,255,255,0.08);
+}
+
+.member{
+  opacity:0.6;
+  font-size:16px;
+}
+
+
+/* ===== GRID ===== */
+
+.profile-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:28px;
+  align-items:stretch;
+}
+
+
+/* ===== CARD ===== */
+
+.profile-card{
+  padding:32px;
+  border-radius:26px;
+  background:rgba(10,10,10,0.7);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:
+    0 25px 70px rgba(0,0,0,0.9),
+    inset 0 0 0 1px rgba(255,255,255,0.06);
+  transition:0.4s cubic-bezier(.19,1,.22,1);
+  position:relative;
+  overflow:hidden;
+  min-height:220px;
+  cursor:pointer;
+}
+
+.profile-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.06),transparent);
+  opacity:0;
+  transition:0.5s;
+}
+
+.profile-card:hover{
+  transform:translateY(-8px) scale(1.025);
+  box-shadow:
+    0 40px 100px rgba(0,0,0,1),
+    0 0 60px rgba(255,255,255,0.08);
+}
+
+.profile-card:hover::after{
+  opacity:1;
+}
+
+.profile-card h3{
+  margin-bottom:20px;
+  font-size:22px;
+  letter-spacing:1.5px;
+  font-weight:600;
+}
+
+.profile-card p{
+  opacity:0.7;
+  font-size:15px;
+  margin-bottom:12px;
+  line-height:1.6;
+}
+
+.profile-card span{
+  opacity:0.9;
+}
+
+
+/* ===== BUTTON ===== */
+
+.profile-card button{
+  margin-top:18px;
+  padding:10px 22px;
+  border-radius:999px;
+  border:none;
+  background:linear-gradient(90deg,#ffffff,#dcdcdc);
+  color:#000;
+  font-size:13px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:0.35s;
+}
+
+.profile-card button:hover{
+  transform:scale(1.08);
+}
+
+
+/* subtle premium glow */
+
+.profile-card::before{
+  content:"";
+  position:absolute;
+  width:120px;
+  height:120px;
+  background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 70%);
+  top:-40px;
+  right:-40px;
+  opacity:0;
+  transition:0.5s;
+}
+
+.profile-card:hover::before{
+  opacity:1;
+}
+
+/* expanded card state */
+
+.profile-card.active{
+  min-height:360px;
+  transform:scale(1.04);
+  box-shadow:
+    0 50px 120px rgba(0,0,0,1),
+    0 0 80px rgba(255,255,255,0.12);
+}
+
+/* subtle divider inside card */
+
+.profile-card hr{
+  border:none;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  margin:18px 0;
+}
+
+
+/* ===== LOGOUT ===== */
+
+.logout{
+  color:#ff4d4d;
+  margin-top:12px;
+  cursor:pointer;
+}
+
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:900px){
+
+  .profile-hero{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .username{
+    font-size:44px;
+  }
+
+}
